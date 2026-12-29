@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12243a">
+  <meta name="description" content="Szybki dostęp do podstron i narzędzi WINK.">
+  <title>WINK — panel pomiarów</title>
+  <style>
+    :root{--ink:#15283d;--muted:#68798b;--line:#e5ebf1;--blue:#1769aa;--blue-dark:#10558d;--bg:#f3f6f9;--white:#fff;--teal:#d8f4ed;--teal-ink:#16745e;--amber:#fff1d7;--amber-ink:#94600c;--shadow:0 12px 34px rgba(24,49,73,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}button,input{font:inherit}.shell{max-width:1160px;margin:auto;padding:24px 28px 56px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--ink);color:#fff;font-size:17px;letter-spacing:-.06em}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:550;letter-spacing:0}.install{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:11px;font-weight:700;cursor:pointer}.hero{position:relative;overflow:hidden;border-radius:22px;padding:34px 36px;background:linear-gradient(115deg,#12243a 0%,#173f5b 66%,#1769aa 100%);color:#fff;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:290px;height:290px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-32px;top:-160px;box-shadow:0 0 0 32px rgba(255,255,255,.035),0 0 0 68px rgba(255,255,255,.025)}.eyebrow{margin:0 0 9px;color:#acd9ee;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero h1{position:relative;z-index:1;margin:0;font-size:clamp(28px,5vw,42px);letter-spacing:-.045em;line-height:1.12}.hero p{position:relative;z-index:1;max-width:580px;margin:12px 0 0;color:#d2e2ed;font-size:15px}.stats{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.stat{padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.08);font-size:12px;color:#e7f2f8}.stat strong{color:#fff}.toolbar{display:flex;align-items:center;gap:13px;margin:26px 0 17px}.search{position:relative;flex:1}.search svg{position:absolute;left:15px;top:50%;width:19px;height:19px;transform:translateY(-50%);color:#7d8b99;pointer-events:none}.search input{width:100%;height:48px;padding:0 16px 0 45px;border:1px solid var(--line);border-radius:13px;outline:none;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(24,49,73,.025)}.search input:focus{border-color:#82b8dc;box-shadow:0 0 0 3px rgba(23,105,170,.11)}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid var(--line);border-radius:999px;background:#fff;color:#536578;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}.filter:hover,.filter.active{border-color:var(--ink);background:var(--ink);color:#fff}.section-head{display:flex;align-items:baseline;justify-content:space-between;margin:23px 2px 12px}.section-head h2{margin:0;font-size:15px;letter-spacing:-.01em}.section-head span{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{display:flex;flex-direction:column;min-height:162px;padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:0 3px 12px rgba(24,49,73,.025);transition:transform .16s,border-color .16s,box-shadow .16s}.card:hover{transform:translateY(-2px);border-color:#c8d8e5;box-shadow:var(--shadow)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.card-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#edf5fa;color:var(--blue)}.card-icon svg{width:19px;height:19px}.tag{padding:5px 8px;border-radius:999px;background:#eef2f6;color:#607184;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.tag.local{background:var(--amber);color:var(--amber-ink)}.card h3{margin:13px 0 3px;font-size:15px;letter-spacing:-.015em}.card p{margin:0;color:var(--muted);font-size:12px}.card-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px;color:var(--blue);font-size:12px;font-weight:750;text-decoration:none}.card-link:hover{color:var(--blue-dark)}.card-link svg{width:15px;height:15px;flex:none}.empty{display:none;padding:28px;text-align:center;border:1px dashed #cbd6df;border-radius:15px;color:var(--muted);background:#fff}.notice{display:flex;gap:10px;align-items:flex-start;margin-top:21px;padding:13px 15px;border:1px solid #f1dfb9;border-radius:13px;background:#fffaf0;color:#775719;font-size:12px}.notice svg{width:17px;height:17px;flex:none;margin-top:1px}.footer{margin-top:24px;color:#83909d;font-size:11px;text-align:center}.footer a{color:#68798b}.hidden{display:none!important}.viewer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg)}.viewerbar{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;background:var(--ink);color:#fff}.viewerbar button,.viewerbar a{border:0;border-radius:9px;padding:9px 12px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer}.viewer-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:700}.viewer-note{margin:0;padding:7px 12px;background:#fff4da;color:#775719;font-size:11px;text-align:center}.viewer iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#fff}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{padding:19px 18px 42px}.hero{padding:29px 25px}}
+    @media(max-width:520px){.shell{padding:14px 14px 32px}.topbar{margin-bottom:17px}.hero{padding:24px 20px;border-radius:18px}.toolbar{margin-top:19px}.grid{grid-template-columns:1fr;gap:10px}.card{min-height:145px}.filters{gap:6px}.filter{padding:7px 10px}.section-head{margin-top:20px}.brand small{font-size:11px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="mark" aria-hidden="true">W</div><div>WINK<small>Instytut Geofizyki PAN</small></div></div>
+      <button id="installBtn" class="install hidden" type="button">Zainstaluj aplikację</button>
+    </header>
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">Panel dostępu</p>
+      <h1 id="title">Pomiary i narzędzia WINK</h1>
+      <p>Wszystkie dostępne podstrony w jednym miejscu. Wyszukaj zasób albo wybierz kategorię.</p>
+      <div class="stats"><span class="stat"><strong id="totalCount">0</strong> dostępnych podstron</span><span class="stat"><strong id="localCount">0</strong> w sieci lokalnej</span></div>
+    </section>
+    <section aria-label="Wyszukiwanie i lista podstron">
+      <div class="toolbar"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="searchInput" type="search" placeholder="Szukaj podstrony…" aria-label="Szukaj podstrony"></label></div>
+      <div class="filters" id="filters" aria-label="Filtruj po kategorii"></div>
+      <div class="section-head"><h2>Podstrony</h2><span id="resultCount" aria-live="polite"></span></div>
+      <div class="grid" id="cards"></div>
+      <div class="empty" id="emptyState">Nie znaleziono pasujących podstron. Zmień frazę lub kategorię.</div>
+    </section>
+    <aside class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-8h.01"></path></svg><span>Linki oznaczone „Sieć lokalna” prowadzą do adresów wewnętrznych i mogą działać wyłącznie po połączeniu z odpowiednią siecią.</span></aside>
+    <footer class="footer">Źródło podstron: <a href="https://wink.igf.edu.pl" target="_blank" rel="noopener noreferrer">wink.igf.edu.pl</a></footer>
+  </main>
+  <script>
+    // Edytuj tę tablicę, aby dodać, usunąć lub zmienić podstrony.
+    const pages = [
+      {name:"Kontenerek",category:"Stacje",url:"https://wink.igf.edu.pl/kontenerek/index.php",description:"Podstrona pomiarowa WINK."},
+      {name:"Przyczepa",category:"Stacje",url:"https://wink.igf.edu.pl/przyczepa/index.php",description:"Podstrona pomiarowa WINK."},
+      {name:"Gill2 — Racibórz",category:"Pomiary",url:"http://10.112.1.110/meteo/gill2/index.php?url=gill2.php",description:"Dostęp lokalny only",local:true},
+      {name:"Miernik UVE Racibórz",category:"Pomiary",url:"https://wink.igf.edu.pl/UVE/index.php",description:"Podstrona pomiarowa WINK."},
+      {name:"Los Polos Cimelos",category:"Pomiary",url:"https://wink.igf.edu.pl/earlinet/index.php",description:"EARLINET — podstrona WINK."},
+      {name:"Serwerownia",category:"Infrastruktura",url:"https://wink.igf.edu.pl/temp/index.php",description:"Podstrona WINK."},
+      {name:"DAQ — Pan Waryjat LVS",category:"Pomiary",url:"https://wink.igf.edu.pl/wariat/index.html",description:"Podstrona DAQ WINK."},
+      {name:"Lufft vs Gill-1 at Belsk",category:"Pomiary",url:"https://wink.igf.edu.pl/compare_met_Belsk.php",description:"Tymczasowa strona porównawcza."},
+      {name:"Strona testowa opadu",category:"Testy",url:"http://10.112.1.110/opad/index.php",description:"Testowy zasób dostępny lokalnie.",local:true},
+      {name:"Przenośny termometr DS18B20",category:"Testy",url:"http://10.112.1.110/wink/temptemp/index.php",description:"Czasem coś pokazuje — dostęp lokalny.",local:true}
+    ];
+    const categories=["Wszystkie",...new Set(pages.map(page=>page.category))];
+    const cards=document.getElementById("cards"), filters=document.getElementById("filters"), searchInput=document.getElementById("searchInput");
+    let activeCategory="Wszystkie";
+    document.getElementById("totalCount").textContent=pages.length;
+    document.getElementById("localCount").textContent=pages.filter(page=>page.local).length;
+    const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 3 6-7"></path><path d="M16 7h4v4"></path></svg>';
+    const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>';
+    function renderFilters(){filters.innerHTML="";categories.forEach(category=>{const button=document.createElement("button");button.className="filter"+(category===activeCategory?" active":"");button.type="button";button.textContent=category;button.setAttribute("aria-pressed",String(category===activeCategory));button.addEventListener("click",()=>{activeCategory=category;renderFilters();renderCards()});filters.appendChild(button)})}
+    const viewer=document.createElement("section");viewer.className="viewer hidden";viewer.setAttribute("aria-label","Widok podstrony");viewer.innerHTML='<div class="viewerbar"><button type="button" id="viewerBack">← Lista</button><strong class="viewer-title" id="viewerTitle"></strong><a id="viewerFull" href="#">Pełny widok ↗</a></div><p class="viewer-note">Jeśli strona nie wyświetla się tutaj, wybierz „Pełny widok”.</p><iframe id="viewerFrame" title="Podstrona WINK" referrerpolicy="no-referrer"></iframe>';document.body.appendChild(viewer);
+    const viewerFrame=document.getElementById("viewerFrame");
+    function openPage(page){document.getElementById("viewerTitle").textContent=page.name;viewer.classList.remove("hidden");document.body.style.overflow="hidden";viewerFrame.src=page.url;const full=document.getElementById("viewerFull");full.href=page.url;full.onclick=event=>{event.preventDefault();window.location.assign(page.url)}}
+    function closeViewer(){viewer.classList.add("hidden");viewerFrame.src="about:blank";document.body.style.overflow=""}
+    document.getElementById("viewerBack").addEventListener("click",closeViewer);
+    function renderCards(){const query=searchInput.value.trim().toLocaleLowerCase("pl");const visible=pages.filter(page=>(activeCategory==="Wszystkie"||page.category===activeCategory)&&(`${page.name} ${page.category} ${page.description} ${page.url}`).toLocaleLowerCase("pl").includes(query));cards.innerHTML="";visible.forEach(page=>{const card=document.createElement("a");card.className="card";card.href=page.url;card.setAttribute("aria-label",`Otwórz: ${page.name}`);card.addEventListener("click",event=>{event.preventDefault();openPage(page)});const badge=page.local?'<span class="tag local">Sieć lokalna</span>':`<span class="tag">${page.category}</span>`;card.innerHTML=`<div class="card-top"><span class="card-icon">${icon}</span>${badge}</div><h3></h3><p></p><span class="card-link"><span>Otwórz podstronę</span>${arrow}</span>`;card.querySelector("h3").textContent=page.name;card.querySelector("p").textContent=page.description;cards.appendChild(card)});document.getElementById("resultCount").textContent=`${visible.length} z ${pages.length}`;document.getElementById("emptyState").style.display=visible.length?"none":"block"}
+    searchInput.addEventListener("input",renderCards);renderFilters();renderCards();
+    // Manifest PWA i ikony SVG wbudowane w plik, bez dodatkowych zasobów.
+    const appBase=new URL("./",location.href);
+    const iconSvg='<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#12243a"/><path d="M82 151h65l48 158 56-158h51l56 158 48-158h64L389 365h-67l-47-137-48 137h-66z" fill="#fff"/></svg>';
+    const iconUrl="data:image/svg+xml,"+encodeURIComponent(iconSvg);
+    const manifest={id:appBase.pathname,name:"WINK — Pomiary i narzędzia",short_name:"WINK",description:"Szybki dostęp do podstron serwisu WINK.",start_url:appBase.href,scope:appBase.pathname,display:"standalone",background_color:"#f3f6f9",theme_color:"#12243a",icons:[{src:iconUrl,sizes:"192x192",type:"image/svg+xml",purpose:"any"},{src:iconUrl,sizes:"512x512",type:"image/svg+xml",purpose:"any"}]};
+    const manifestLink=document.createElement("link");manifestLink.rel="manifest";manifestLink.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));document.head.appendChild(manifestLink);
+    let installPrompt;const installBtn=document.getElementById("installBtn");window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;installBtn.classList.remove("hidden")});installBtn.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.classList.add("hidden")});
+  </script>
+</body>
+</html>
